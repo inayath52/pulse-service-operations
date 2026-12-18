@@ -16,6 +16,10 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "4.4.1",
+<<<<<<< HEAD
     "vite": "^6.4.6"
+=======
+    "vite": "6.4.6"
+>>>>>>> 93c9ef9 (cloudflare supported update)
   }
 }

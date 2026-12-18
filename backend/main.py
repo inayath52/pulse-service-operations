@@ -9,7 +9,17 @@ from fastapi.staticfiles import StaticFiles
 from .analytics import clean_records, dashboard, serialize
 
 ROOT = Path(__file__).resolve().parents[1]
+<<<<<<< HEAD
 RAW = json.loads((ROOT / "data" / "service-usage.json").read_text())
+=======
+try:
+    # Generated during the Cloudflare build so the Worker does not need to
+    # read a data file from a host filesystem at request time.
+    from .dataset import RAW
+except ImportError:
+    # Local development continues to use the checked-in JSON source file.
+    RAW = json.loads((ROOT / "data" / "service-usage.json").read_text())
+>>>>>>> 93c9ef9 (cloudflare supported update)
 ROWS, QUALITY = clean_records(RAW)
 SERVICES = sorted({row.service for row in ROWS})
 FIRST_DATE = min(row.date for row in ROWS)
