@@ -1,13 +1,13 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/bash
+set -e
 
-npm ci --prefix frontend
-npm run build --prefix frontend
-python scripts/embed_dataset.py
+if command -v python >/dev/null 2>&1; then
+    PYTHON=python
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON=python3
+else
+    echo "Python is required to build the dataset" >&2
+    exit 1
+fi
 
-# Remove legacy requirements file before Pywrangler deployment.
-<<<<<<< HEAD
-rm -f requirements.txt
-=======
-rm -f requirements.txt
->>>>>>> c7fe0b2 (fixed python worker depandency configuration)
+"$PYTHON" scripts/embed_dataset.py
