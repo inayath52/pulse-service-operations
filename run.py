@@ -28,7 +28,7 @@ def main():
     run([npm, "ci", "--no-audit", "--no-fund"], ROOT / "frontend")
     run([npm, "run", "build"], ROOT / "frontend")
     print("\nOpen http://localhost:8000 (Ctrl+C to stop).\n", flush=True)
-    run([str(python), "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8000"])
+    run([str(python), "-m", "uvicorn", "backend.local:app", "--host", "127.0.0.1", "--port", "8000"])
 
 
 if __name__ == "__main__":

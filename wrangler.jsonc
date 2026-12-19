@@ -4,9 +4,13 @@
   "main": "worker.py",
   "compatibility_date": "2026-12-18",
   "compatibility_flags": ["python_workers"],
+  "build": {
+    "command": "bash .cf-build.sh"
+  },
   "assets": {
     "directory": "./frontend/dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
   }
 }

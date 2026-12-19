@@ -22,6 +22,16 @@ python run.py
 
 This creates a virtual environment, installs the locked frontend dependencies and pinned Python dependencies, builds React and starts FastAPI. No API keys, database or external services are needed at runtime. Use Ctrl+C to stop.
 
+## Deploy to Cloudflare Workers
+
+Install `uv`, Node.js 20+, and authenticate Wrangler with your Cloudflare account. The Worker build command in `wrangler.jsonc` runs `.cf-build.sh`, which builds the frontend assets and embeds the dataset. Deploy from the repository root with:
+
+```bash
+uv run pywrangler deploy
+```
+
+For Cloudflare Workers Builds, use `uv run pywrangler deploy` as the deploy command. Wrangler runs the configured build step before deployment, and Pywrangler bundles the Python dependencies from `pyproject.toml`.
+
 ## What to look at first
 
 The default selection is the full dataset (1–30 October 2026), not today's date. For an operations lead with ten minutes:

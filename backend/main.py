@@ -4,8 +4,6 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.staticfiles import StaticFiles
-
 from .analytics import clean_records, dashboard, serialize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,10 +84,3 @@ def dashboard_data(
         "end_date": end,
         **dashboard(records, names, start, end)
     }
-
-
-# API routes take precedence. In development, Vite proxies /api to port 8000.
-DIST = ROOT / "frontend" / "dist"
-
-if DIST.exists():
-    app.mount("/", StaticFiles(directory=DIST, html=True), name="frontend")
